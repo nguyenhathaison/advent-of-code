@@ -1,34 +1,39 @@
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
 #include <set>
+#include <vector>
 
 bool verbose{ 1 };
 
 // input file
-std::ifstream file("parsed_input.txt");
+std::ifstream file("parsed_test.txt");
 
-// for from & between
+std::set<std::string> unique{};
+
 struct Instruction
 {
 	std::string operation{ "empty" };
 	
-	// from, between
-	std::string otherNode{};
-	
-	// between
-	std::string secondOtherNode{};
-	
 	// from
+	std::string fromOtherNode{};
+	
+	// reverse-from
+	std::string revFromOtherNode{};
+	
+	// from and rev from share
 	int dx{};
 	int dy{};
 	
-	// between special case
+	// between
+	std::string left{};
+	std::string right{};
+	
+	// reverse-between
 	std::string mid{};
 	std::string fellow{};
-	
-	
 };
 
 struct Position
@@ -40,14 +45,11 @@ struct Position
 	int y{};
 };
 
-// store the prereq and postreq of each node (if have)
-std::unordered_map<std::string, Instruction> prereq{};
-std::unordered_map<std::string, Instruction> postreq{};
+// store the prereq of each node (if have)
+std::unordered_map<std::string, std::vector<Instruction>> nodes{};
 
 // store position of each node 
 std::unordered_map<std::string, Position> pos{};
-
-std::set<std::string> unique{};
 
 void handleInput()
 {	
@@ -69,8 +71,10 @@ void handleInput()
 			
 			pos[node] = { "found", x, y };
 			
+			//
 			unique.insert(node);
 		}
+		
 		
 		if (operation == "from:")
 		{
@@ -83,242 +87,192 @@ void handleInput()
 			std::string otherNode{};
 			ss >> otherNode;
 			
-			// pre
-			prereq[node].operation = "from";
-			prereq[node].otherNode = otherNode;
-			prereq[node].dx = dx;
-			prereq[node].dy = dy;
-			
-			// post
-			postreq[otherNode].operation =  "reverse-from";
-			postreq[otherNode].otherNode = node;
-			postreq[otherNode].dx = -dx;
-			postreq[otherNode].dy = -dy;
-			
-			
-			
-			//~ if (prereq[otherNode].operation == "empty" &&  otherNode == "X")
-			//~ {
-				//~ prereq[otherNode].operation = "from";
-				//~ prereq[otherNode].otherNode = node;
-				//~ prereq[otherNode].dx = -dx;
-				//~ prereq[otherNode].dy = -dy;
-			//~ }
-		
-			
+			// track
 			unique.insert(node);
 			unique.insert(otherNode);
+			
+			
+			// from
+			nodes[node].push_back({});
+			nodes[node].back().operation = "from";
+			nodes[node].back().fromOtherNode = otherNode;
+			nodes[node].back().dx = dx;
+			nodes[node].back().dy = dy;
+			
+			// reverse-from
+			nodes[otherNode].push_back({});
+			nodes[otherNode].back().operation = "reverse-from";
+			nodes[otherNode].back().revFromOtherNode = node;
+			nodes[otherNode].back().dx = -dx;
+			nodes[otherNode].back().dy = -dy;
 		}
 		
 		if (operation == "between:")
 		{
-			std::string node{}; 
-			ss >> node;
+			std::string mid{}; 
+			ss >> mid;
 			
-			std::string otherNode{};
-			ss >> otherNode;
+			std::string left{};
+			ss >> left;
 			
-			std::string secondOtherNode{};
-			ss >> secondOtherNode;
+			std::string right{};
+			ss >> right;
 			
-
-			prereq[node].operation = "between";
-			prereq[node].otherNode = otherNode;
-			prereq[node].secondOtherNode = secondOtherNode;
+			// track
+			unique.insert(mid);
+			unique.insert(left);
+			unique.insert(right);
 			
-	
-			postreq[otherNode].operation = "reverse-between";
-			postreq[otherNode].mid = node;
-			postreq[otherNode].fellow = secondOtherNode;
-
-		
-			postreq[secondOtherNode].operation = "reverse-between";
-			postreq[secondOtherNode].mid = node;
-			postreq[secondOtherNode].fellow = otherNode;
-		
+			// mid
+			nodes[mid].push_back({});
+			nodes[mid].back().operation = "between";
+			nodes[mid].back().left = left;
+			nodes[mid].back().right = right;
 			
-			unique.insert(node);
-			unique.insert(otherNode);
-			unique.insert(secondOtherNode);
+			// left
+			nodes[left].push_back({});
+			nodes[left].back().operation = "reverse-between";
+			nodes[left].back().mid = mid;
+			nodes[left].back().fellow = right;
+			
+			// right
+			nodes[right].push_back({});
+			nodes[right].back().operation = "reverse-between";
+			nodes[right].back().mid = mid;
+			nodes[right].back().fellow = left;
 		}
 	}	
 }
 
 
+std::unordered_map<std::string, bool> visited{};
 
-
-void craft(std::string object, std::string prev)
+void craft(std::string curNode)
 {
-	// if object position is found
-	if (pos[object].status == "found")
-		return;
-
 	if (verbose)
-		std::cout << "\ncurrent node: " << object << '\n';
-		
-	if (prereq[object].operation == "from")
 	{
-		std::string otherNode{ prereq[object].otherNode };
-		
-		if (verbose)
-			std::cout << "from: otherNode:  " << otherNode << '\n';
-		
-		if (otherNode != prev)
-		{
-			craft(otherNode, object);
-		
-			if (pos[otherNode].status == "found" )
-			{
-				pos[object].x = prereq[object].dx + pos[otherNode].x;
-				pos[object].y = prereq[object].dy + pos[otherNode].y;
-				pos[object].status = "found";
-			}		
-		}
+		std::cout << "Current node: " << curNode << '\n';
+		std::cout << "Status: " << (visited[curNode] ? "visited, " : "not visited, ") << pos[curNode].status << '\n'; 
+		std::cout << '\n';
 	}
+		
+		
+	if (visited[curNode] || ((pos[curNode].status == "found")))
+		return;
 	
+	visited[curNode] = true;
 	
-	if (postreq[object].operation == "reverse-from")
+	for (const auto& instruction : nodes[curNode])
 	{
-		std::string otherNode{ postreq[object].otherNode };
+		if (pos[curNode].status == "found")
+			return;
 		
-		if (verbose)
-			std::cout << "reverse-from: otherNode:  " << otherNode << '\n';
-		
-		if (otherNode != prev)
+		// from
+		if (instruction.operation == "from")
 		{
-			craft(otherNode, prev);
-		
-			if (pos[otherNode].status == "found" )
+			std::string fromOtherNode{ instruction.fromOtherNode };
+			
+			craft(fromOtherNode);
+			
+			if (pos[fromOtherNode].status == "found")
 			{
-				pos[object].x = postreq[object].dx + pos[otherNode].x;
-				pos[object].y = postreq[object].dy + pos[otherNode].y;
-				pos[object].status = "found";
+				pos[curNode].x = instruction.dx + pos[fromOtherNode].x;
+				pos[curNode].y = instruction.dy + pos[fromOtherNode].y;
+				pos[curNode].status = "found";
 			}
 		}
 		
-	}
-	
-	if (prereq[object].operation == "between")
-	{
-		std::string otherNode{ prereq[object].otherNode };
-		std::string secondOtherNode { prereq[object].secondOtherNode };
-		
-		if (verbose)
+		// reverse-from
+		if (instruction.operation == "reverse-from")
 		{
-			std::cout << "between: otherNode:  " << otherNode << '\n';
-			std::cout << "between: secondOtherNode:  " << secondOtherNode << '\n';
-		}
-		
-
-		craft(otherNode, object);
-		craft(secondOtherNode, object);
-		
-		if (pos[otherNode].status == "found" && pos[secondOtherNode].status == "found")
-		{
-			pos[object].x = (pos[otherNode].x + pos[secondOtherNode].x) / 2;
-			pos[object].y = (pos[otherNode].y + pos[secondOtherNode].y) / 2;
-			pos[object].status = "found";
-		}
-	}
-	
-	
-	if (prereq[object].operation == "reverse-between")
-	{
-		std::string mid{ prereq[object].mid };
-		std::string fellow{ prereq[object].mid };
-		
-		craft(mid, object);
-		craft(fellow, object);
-		
-		if (pos[mid].status == "found" && pos[fellow].status == "found")
-		{
-			pos[object].x = pos[mid].x * 2 - pos[fellow].x;
-			pos[object].y = pos[mid].y * 2 - pos[fellow].y;
+			std::string revFromOtherNode{ instruction.revFromOtherNode };
 			
-			pos[object].status = "found";
+			craft(revFromOtherNode);
+			
+			if (pos[revFromOtherNode].status == "found")
+			{
+				pos[curNode].x = instruction.dx + pos[revFromOtherNode].x;
+				pos[curNode].y = instruction.dy + pos[revFromOtherNode].y;
+				pos[curNode].status = "found";
+			}
+		}
+		
+		// between
+		if (instruction.operation == "between")
+		{
+
+			
+			std::string left{ instruction.left };
+			std::string right{ instruction.right };
+			
+			craft(left);
+			craft(right);
+			
+			if ((pos[left].status == "found") && (pos[right].status == "found"))
+			{
+				pos[curNode].x = (pos[left].x + pos[right].x) / 2;
+				pos[curNode].y = (pos[left].y + pos[right].y) / 2;
+				pos[curNode].status = "found";
+			}
+		}
+		
+		// reverse-between
+		if (instruction.operation == "reverse-between")
+		{			
+			std::string mid{ instruction.mid };
+			std::string fellow{ instruction.fellow };
+			
+			craft(mid);
+			craft(fellow);
+			
+			if ((pos[mid].status == "found") && (pos[fellow].status == "found"))
+			{
+				pos[curNode].x = 2 * pos[mid].x - pos[fellow].x;
+				pos[curNode].y = 2 * pos[mid].y - pos[fellow].y;
+				pos[curNode].status = "found";
+			}
 		}
 	}
 }
 
 int main()
 {
-	handleInput();
+	handleInput();	
 	
-	for (const auto& s : unique)
+	verbose = 0;
+	int cap{ 0 };
+	while (pos["X"].status == "unk" && cap < 10000)
 	{
-		craft(s, "");
+		for (const auto& s : unique)
+		{
+			if (pos[s].status == "unk")
+			{
+				visited.clear();
+				craft(s);
+			}
+				
+		}
+		++cap;
 	}
 	
-	int total{ static_cast<int>(unique.size()) };
-	int countFound{ 0 };
-	
-	int cap{ 0 };
-	
-	//~ while (pos["X"].status == "unk" && (cap < 100))
-	//~ {
-		//~ for (const auto& s : unique)
-		//~ {	
-			//~ // propagate found - from
-			//~ if (pos[s].status == "found")
-			//~ {
-				//~ if (prereq[s].operation == "from")
-				//~ {
-					//~ std::string otherNode{ prereq[s].otherNode };
-					//~ pos[otherNode].status = "found";
-					//~ pos[otherNode].x =  pos[s].x - prereq[s].dx;
-					//~ pos[otherNode].y =  pos[s].y - prereq[s].dy;
-				//~ }
-				
-				//~ if (prereq[s].operation == "between")
-				//~ {
-					//~ std::string otherNode{ prereq[s].otherNode };
-					//~ std::string secondOtherNode { prereq[s].secondOtherNode };
-					
-					//~ if (pos[otherNode].status == "unk" && pos[secondOtherNode].status == "found")
-					//~ {
-						//~ pos[otherNode].status = "found";
-						//~ pos[otherNode].x = 2 * pos[s].x - pos[secondOtherNode].x;
-						//~ pos[otherNode].y = 2 * pos[s].y - pos[secondOtherNode].y;
-					//~ }
-					
-					//~ if (pos[secondOtherNode].status == "unk" && pos[otherNode].status == "found")
-					//~ {
-						//~ pos[secondOtherNode].status = "found";
-						//~ pos[secondOtherNode].x = 2 * pos[s].x - pos[otherNode].x;
-						//~ pos[secondOtherNode].y = 2 * pos[s].y - pos[otherNode].y;
-					//~ }
-				//~ }
-				
-				
-			//~ }
-			
-			//~ if (pos[s].status == "unk")
-			//~ {	
-				//~ craft(s, "");
-			//~ }
-		//~ }
-		
-		//~ ++cap;
-	//~ }
-	
+	//~ int total{ static_cast<int>(unique.size()) };
+	//~ int countFound{ 0 };
 	//~ for (const auto& s : unique)
 	//~ {
 		//~ if (pos[s].status == "found")
-		//~ {
 			//~ ++countFound;
-		//~ }
-		//~ else 
-			//~ std::cout << "id: " << s << " operation: " << prereq[s].operation << ", reverse operation: " << postreq[s].operation << '\n';
-		
 	//~ }
 	
+	std::cout << "\033[2J\033[1;1H";
 	
-	//~ std::cout << "\033[2J\033[1;1H";
+	//~ std::cout << "Total: " << total << ", found: " << countFound << ", unk: " << total-countFound << '\n';
 	
-	std::cout << "Total: " << total << ", found: " << countFound << ", unk: " << total-countFound << '\n';
-
-	craft("X", "");
+	verbose = 1;
+	std::string find{ "X" };
+	visited.clear();
+	craft(find);
 	
-	std::cout << pos["X"].status;
+	std::cout << find << " is: " << pos[find].status << '\n';
+	std::cout << find << " has coordinates: " << pos[find].x << ',' << pos[find].y;
 	return 0;
 }
