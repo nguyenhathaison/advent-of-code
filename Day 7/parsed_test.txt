@@ -1,0 +1,8 @@
+at: A 10606 13707
+from: B 17 -161 A
+from: C -91 60 D
+at: E 10379 13888
+from: G 0 -0 H
+between: SHOVEL F C
+at: F 9960 13817
+between: D E B
