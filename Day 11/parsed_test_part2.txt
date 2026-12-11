@@ -1,0 +1,12 @@
+plus n acc + -359
+minus i 4769 - acc if acc < 2385
+plus i acc + -1 if acc < 2384
+minus i 4765 - acc if acc < 2382
+plus i acc + 1 if acc > 2380
+minus i 4773 - acc if acc > 2385
+minus n 3937 - acc
+plus i acc + -8 if acc > 1554
+plus n acc + 513
+minus i 2109 - acc if acc > 1055
+minus n 1538 - acc
+plus i acc + 48 if acc < 460

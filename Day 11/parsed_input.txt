@@ -1,0 +1,180 @@
+plus n acc + 892510503
+plus i acc + 119431463951518 if acc < -110705794448069
+plus n acc + 997
+minus n -102422113411097 - acc
+plus n acc + 70
+minus n -102422113409046 - acc
+minus i -102422113408052 - acc if acc < -51162493486190
+plus i acc + -2113309918204 if acc < -17520938638427
+plus n acc + 600
+minus i -45069423064556 - acc if acc < -22537065575676
+minus n -14308381105131 - acc
+plus n acc + 941
+plus i acc + -588996770937 if acc < -15905766144267
+minus i -14897377875161 - acc if acc < -7503997837243
+plus i acc + 1210363049339 if acc > -6558948566271
+plus i acc + -8307176237772 if acc > 904114457416
+plus i acc + -646061430601 if acc < -6388536757290
+plus n acc + -83
+minus n -7186813543959 - acc
+plus n acc + 775
+plus i acc + 477764663090 if acc > -8032222568246
+plus i acc + 4545897823643 if acc < -3191561011802
+plus n acc + -475
+plus i acc + 411353985439 if acc > 1323173687512
+minus n -1479583286627 - acc
+plus n acc + 637
+minus i -1479583286330 - acc if acc < -734081776105
+plus i acc + 43928031321 if acc > 1391329618114
+minus n 1010122876996 - acc
+plus i acc + -60923484075 if acc < 830291353448
+plus n acc + 443
+plus i acc + -1270056717126 if acc > 477337881281
+plus i acc + 627996320253 if acc < -159569363118
+plus i acc + -65239232021 if acc < 1645394052
+minus n 241899764014 - acc
+minus i 241899763694 - acc if acc > 119806426500
+plus i acc + -26357035852 if acc < -31480544507
+plus n acc + -503
+minus n -131760741001 - acc
+plus i acc + 185538136907 if acc < -66531485761
+plus n acc + -486
+minus n 53777395567 - acc
+plus n acc + -850
+minus i 53777394315 - acc if acc > 26541235765
+plus i acc + -6861845761 if acc < -18254942400
+minus i -46079597994 - acc if acc < -22885095804
+plus n acc + -334
+minus n 3434425626 - acc
+plus i acc + -2820867475 if acc < -21916108114
+minus i 613558398 - acc if acc > 256040020
+minus n -25070567996 - acc
+minus i -25070567679 - acc if acc < -12557420701
+plus i acc + 622324137 if acc > -5364977619
+minus i -11601723564 - acc if acc < -5794582676
+plus i acc + -407473452 if acc < 495814837
+minus n -5325688287 - acc
+plus i acc + 528241901 if acc > -1437291717
+minus n -4797445542 - acc
+plus i acc + 612263002 if acc > -326837928
+minus i -4185181663 - acc if acc < -2075000374
+minus n -79184913 - acc
+plus i acc + -130558575 if acc < -2050916695
+plus n acc + -499
+plus i acc + -289567642 if acc < -1593126734
+plus i acc + -2171671790 if acc > -193020224
+minus i -2564174221 - acc if acc < -1282087110
+minus n -1482026655 - acc
+plus i acc + 114760345 if acc > -982719203
+plus i acc + -51829510 if acc < -409844540
+minus n -1419095349 - acc
+plus i acc + 103212094 if acc > -85179501
+minus i -1384207679 - acc if acc < -692103839
+plus n acc + -412
+plus i acc + 59674250 if acc > -105632513
+minus i -682721943 - acc if acc < -341360971
+plus n acc + -774
+minus i -331980211 - acc if acc < -165990105
+minus n -156608630 - acc
+minus i -156608689 - acc if acc < -78304344
+plus i acc + 293989 if acc > -32320627
+minus n -68628579 - acc
+plus n acc + -510
+plus i acc + 2417902 if acc > -64355503
+minus n -66211357 - acc
+plus i acc + 44906788 if acc < -33083519
+plus i acc + 22574571 if acc < -10600851
+plus n acc + 640
+plus i acc + 1999344 if acc > -6475123
+minus n 3270761 - acc
+plus n acc + 111
+minus i 3271079 - acc if acc > 1635539
+minus n -9186891 - acc
+plus i acc + -250178 if acc < -4562852
+plus n acc + -318
+minus i -9437827 - acc if acc < -4718913
+plus i acc + -311443 if acc < 1588162
+plus i acc + 157159 if acc > -3180920
+plus i acc + 3387048 if acc < -1609623
+plus i acc + -1713384 if acc > 72004
+plus n acc + 229
+plus i acc + 28945 if acc > -861980
+minus n -1534969 - acc
+minus i -1534907 - acc if acc < -767453
+plus i acc + -740 if acc < 82346
+minus n -660943 - acc
+plus i acc + -52310 if acc < 107251
+plus i acc + 70411 if acc > -777588
+plus i acc + 468914 if acc < -347759
+plus n acc + 177
+minus i -226517 - acc if acc < -113258
+minus n 12921 - acc
+plus n acc + -996
+plus i acc + -119308 if acc > 5792
+minus i -107955 - acc if acc < -53977
+plus i acc + 710 if acc > -6103
+minus n -46819 - acc
+plus i acc + 4973 if acc > -14105
+minus n -41681 - acc
+minus i -42089 - acc if acc < -21044
+plus n acc + -285
+plus i acc + 16384 if acc < -4945
+plus i acc + -8192 if acc > 3246
+minus n -2614 - acc
+plus n acc + -491
+minus n -4382 - acc
+plus i acc + 4096 if acc < -2126
+plus n acc + 471
+minus n 1727 - acc
+plus n acc + -846
+minus i 977 - acc if acc < 489
+minus n 2950 - acc
+plus n acc + -614
+minus n 1933 - acc
+plus n acc + 100
+minus n 2574 - acc
+minus i 2729 - acc if acc > 1364
+plus n acc + 415
+minus n 2295 - acc
+plus n acc + -228
+plus i acc + -512 if acc > 799
+minus n 1936 - acc
+plus n acc + 15
+minus n 2068 - acc
+minus i 1321 - acc if acc < 661
+plus n acc + 923
+minus n 2845 - acc
+plus n acc + -495
+minus n 355 - acc
+plus n acc + 544
+plus i acc + 128 if acc < 261
+plus i acc + 64 if acc < 325
+minus n 1194 - acc
+plus n acc + -168
+minus n 788 - acc
+plus n acc + -416
+minus n 300 - acc
+plus i acc + -32 if acc > 597
+plus n acc + 608
+minus n 2428 - acc
+plus i acc + -16 if acc > 1238
+plus n acc + -214
+minus n 1570 - acc
+plus n acc + 623
+minus n 3014 - acc
+plus i acc + 8 if acc < 1838
+plus n acc + 561
+minus n 5736 - acc
+plus n acc + -483
+minus n 6296 - acc
+minus i 6891 - acc if acc < 3446
+plus n acc + -771
+minus n 4696 - acc
+plus n acc + -250
+minus n 3884 - acc
+plus i acc + 2 if acc < 2115
+plus n acc + -85
+minus n 4921 - acc
+plus n acc + -860
+plus i acc + 1 if acc < 2031
+minus n 4057 - acc
